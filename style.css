@@ -20,6 +20,19 @@
   --name: #a9a1ff;
 }
 
+/* Black, white and yellow. It comes last, so it wins if both boxes are ticked. */
+:root:has(#night-contrast:checked) {
+  color-scheme: dark;
+  --page: black;
+  --text: white;
+  --card: black;
+  --name: #ffe600;
+  --edge: white;
+  --button: #ffe600;
+  --button-hover: white;
+  --button-text: black;
+}
+
 body {
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -28,9 +41,14 @@ body {
 }
 
 .theme-switch {
-  display: block;
-  text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px;
   margin-bottom: 24px;
+}
+
+.theme-switch label {
   cursor: pointer;
 }
 
@@ -60,8 +78,8 @@ h1 {
 button {
   font: inherit;
   font-weight: bold;
-  background: #4b3fd1;
-  color: white;
+  background: var(--button, #4b3fd1);
+  color: var(--button-text, white);
   border: none;
   border-radius: 8px;
   padding: 14px 28px;
@@ -69,7 +87,7 @@ button {
 }
 
 button:hover {
-  background: #372da8;
+  background: var(--button-hover, #372da8);
 }
 
 /* The three cards sit side by side, and stack on narrow screens. */
@@ -88,6 +106,7 @@ button:hover {
 
 .benefits li {
   background: var(--card);
+  border: 1px solid var(--edge, transparent);
   border-radius: 12px;
   padding: 24px;
 }
