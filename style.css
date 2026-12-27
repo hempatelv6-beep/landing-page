@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Light colors. The dark ones below replace them when the box is ticked. */
+:root {
+  --page: #f6f5ff;
+  --text: #1f1d36;
+  --card: white;
+  --name: #4b3fd1;
+}
+
+:root:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --page: #14132b;
+  --text: #eceaff;
+  --card: #23214a;
+  --name: #a9a1ff;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background: var(--page);
+  color: var(--text);
+}
+
+.theme-switch {
+  display: block;
+  text-align: right;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 64px 20px;
+  text-align: center;
+}
+
+.app-name {
+  font-weight: bold;
+  color: var(--name);
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.15;
+  margin: 16px 0;
+}
+
+.intro {
+  font-size: 1.2rem;
+  margin-bottom: 32px;
+}
+
+button {
+  font: inherit;
+  font-weight: bold;
+  background: #4b3fd1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 28px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #372da8;
+}
+
+/* The three cards sit side by side, and stack on narrow screens. */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin-top: 16px;
+}
+
+.planned {
+  font-weight: bold;
+  margin-top: 56px;
+}
+
+.benefits li {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
