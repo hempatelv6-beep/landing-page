@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "landing-page",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "$l=[Net.HttpListener]::new(); $l.Prefixes.Add('http://localhost:8000/'); $l.Start(); while($l.IsListening){$c=$l.GetContext(); $n=$c.Request.Url.AbsolutePath.TrimStart('/'); if($n -eq ''){$n='index.html'}; if('index.html','style.css' -contains $n){$b=[IO.File]::ReadAllBytes((Join-Path $PWD $n)); $c.Response.ContentType=$(if($n -like '*.css'){'text/css'}else{'text/html; charset=utf-8'}); $c.Response.OutputStream.Write($b,0,$b.Length)}else{$c.Response.StatusCode=404}; $c.Response.Close()}"
+      ],
+      "port": 8000
+    }
+  ]
+}
